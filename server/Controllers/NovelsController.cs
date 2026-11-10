@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using server.Domain.Policies;
 using server.Dtos;
@@ -10,13 +11,19 @@ namespace server.Controllers
     [Route("api/novels")]
     public sealed class NovelsController : ControllerBase
     {
+        public const string ViewerHeader = "X-Viewer-Id";
+
         private readonly INovelService _novels;
         private readonly IChapterService _chapters;
+        private readonly IRatingService _ratings;
+        private readonly IViewService _views;
 
-        public NovelsController(INovelService novels, IChapterService chapters)
+        public NovelsController(INovelService novels, IChapterService chapters, IRatingService ratings, IViewService views)
         {
             _novels = novels;
             _chapters = chapters;
+            _ratings = ratings;
+            _views = views;
         }
 
         /// <summary>Catalog with search, genre/status filters, sorting and paging.</summary>
@@ -48,6 +55,25 @@ namespace server.Controllers
         [HttpGet("{slug}")]
         public Task<NovelDetailsDto> Get(string slug, CancellationToken ct) =>
             _novels.GetBySlugAsync(slug, User.GetUserId(), ct);
+
+        /// <summary>
+        /// Counts a view: once per viewer per UTC day. Signed-in users are identified by account,
+        /// anonymous ones by the X-Viewer-Id header (8–64 characters: letters, digits, hyphen).
+        /// </summary>
+        [HttpPost("{slug}/views")]
+        public Task<ViewResultDto> RecordView(string slug, [FromHeader(Name = ViewerHeader)] string? viewerId, CancellationToken ct) =>
+            _views.RecordAsync(slug, User.GetUserId(), viewerId, ct);
+
+        /// <summary>Creates or replaces the current user's rating (1–5).</summary>
+        [Authorize]
+        [HttpPut("{slug}/rating")]
+        public Task<RatingSummaryDto> Rate(string slug, RatingRequest request, CancellationToken ct) =>
+            _ratings.SetAsync(slug, User.GetRequiredUserId(), request.Value, ct);
+
+        [Authorize]
+        [HttpDelete("{slug}/rating")]
+        public Task<RatingSummaryDto> RemoveRating(string slug, CancellationToken ct) =>
+            _ratings.RemoveAsync(slug, User.GetRequiredUserId(), ct);
 
         [HttpGet("{slug}/chapters/{number:int}")]
         public Task<ChapterDto> GetChapter(string slug, int number, CancellationToken ct) =>

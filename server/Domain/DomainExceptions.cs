@@ -68,3 +68,14 @@ namespace server.Domain
         public override string Title => "Konto zablokowane";
     }
 }
+
+namespace server.Domain
+{
+    /// <summary>The token is valid but its user no longer exists.</summary>
+    public sealed class SessionExpiredException : DomainException
+    {
+        public SessionExpiredException() : base("Sesja wygasła. Zaloguj się ponownie.") { }
+        public override int StatusCode => StatusCodes.Status401Unauthorized;
+        public override string Title => "Sesja wygasła";
+    }
+}
