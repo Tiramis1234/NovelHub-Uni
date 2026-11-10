@@ -1,7 +1,10 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Identity;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using server.data;
+using server.models;
+using server.Seed;
 using server.Infrastructure;
 using server.Services;
 
@@ -23,6 +26,8 @@ builder.Services.AddDbContext<ApplicationDBContext>(options =>
 
 // All business logic reads the current time from TimeProvider so it can be replaced in tests.
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.AddScoped<DbSeeder>();
 builder.Services.AddScoped<INovelService, NovelService>();
 builder.Services.AddScoped<IChapterService, ChapterService>();
 
@@ -36,6 +41,12 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     scope.ServiceProvider.GetRequiredService<ApplicationDBContext>().Database.Migrate();
+
+    // Demo data (Wolne Lektury novels + demo accounts) only in Development; set Seed__Enabled=false to skip.
+    if (app.Environment.IsDevelopment() && app.Configuration.GetValue("Seed:Enabled", true))
+    {
+        await scope.ServiceProvider.GetRequiredService<DbSeeder>().SeedAsync();
+    }
 }
 
 app.UseExceptionHandler();

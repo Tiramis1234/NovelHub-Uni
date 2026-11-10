@@ -1,0 +1,16 @@
+# Books imported from Wolne Lektury (https://wolnelektury.pl).
+# Format: <wolnelektury-slug> [| extra genre, extra genre]
+# Genres from Wolne Lektury are normalized in GenreMapper.cs; extra genres are added on top.
+quo-vadis
+krzyzacy-tom-pierwszy | Historyczna
+lalka-tom-pierwszy
+przedwiosnie
+chlopi-czesc-pierwsza-jesien
+w-pustyni-i-w-puszczy | Przygodowa
+tajemniczy-ogrod
+przygody-tomka-sawyera | Przygodowa
+wyspa-skarbow | Młodzieżowa
+podroze-guliwera | Przygodowa
+pies-baskervilleow
+janko-muzykant
+latarnik

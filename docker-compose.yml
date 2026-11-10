@@ -23,7 +23,7 @@ services:
     ports:
       - "5193:8080"
     volumes:
-      - ./server/wwwroot:/app/wwwroot
+      - server-wwwroot:/app/wwwroot
     depends_on:
       db:
         condition: service_healthy
@@ -37,3 +37,4 @@ services:
 
 volumes:
   mssql-data:
+  server-wwwroot:

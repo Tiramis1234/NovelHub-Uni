@@ -3,7 +3,11 @@ using System.Text;
 
 namespace server.Domain.Policies
 {
-    /// <summary>Builds URL slugs: lowercase ASCII letters and digits separated by single hyphens.</summary>
+    /// <summary>
+    /// Builds URL slugs: lowercase ASCII letters and digits separated by single hyphens.
+    /// Polish diacritics are transliterated (ą→a, ł→l, ...), apostrophes are dropped
+    /// ("Baskerville'ów" → "baskervillow"), any other character acts as a separator.
+    /// </summary>
     public static class SlugGenerator
     {
         public const int MaxLength = 100;
@@ -23,7 +27,7 @@ namespace server.Domain.Policies
 
             foreach (var ch in normalized)
             {
-                if (CharUnicodeInfo.GetUnicodeCategory(ch) == UnicodeCategory.NonSpacingMark)
+                if (CharUnicodeInfo.GetUnicodeCategory(ch) == UnicodeCategory.NonSpacingMark || ch is '\'' or '’')
                 {
                     continue;
                 }
