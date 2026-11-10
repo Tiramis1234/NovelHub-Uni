@@ -1,60 +1,57 @@
-<script setup>
-import Navbar from './elements/Navbar.vue';
-import Foter from './elements/Footer.vue';
-import { RouterView } from 'vue-router';
-import router from './router';
-import { useTheme } from './composables/useTheme';
-const { theme } = useTheme();
-</script>
-
 <template>
-  <div class="app-container">
-    <Navbar />
-    <div class="nav-spacer" aria-hidden="true"></div>
-    <main class="main-content">
-        <router-view />
-    </main>
-    <Foter />
-  </div>
+  <a href="#main" class="skip-link">Przejdź do treści</a>
+  <AppHeader :hidden="focusHidden" />
+  <main id="main" class="main" tabindex="-1">
+    <RouterView v-slot="{ Component, route: r }">
+      <Transition name="page" mode="out-in">
+        <!-- Keyed by path: query (catalog filters) and hash (novel tabs) changes must not remount the view. -->
+        <component :is="Component" :key="r.path" />
+      </Transition>
+    </RouterView>
+  </main>
+  <AppFooter v-if="!route.meta.focusMode" />
+  <MobileTabBar :hidden="focusHidden" />
+  <ToastHost />
 </template>
 
+<script setup>
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
+import AppHeader from '@/components/layout/AppHeader.vue';
+import AppFooter from '@/components/layout/AppFooter.vue';
+import MobileTabBar from '@/components/layout/MobileTabBar.vue';
+import ToastHost from '@/components/layout/ToastHost.vue';
+import { useHideOnScroll } from '@/composables/useScrollDirection';
+
+const route = useRoute();
+const { hidden } = useHideOnScroll();
+
+// In focus mode (reader) the bars slide away while scrolling down.
+const focusHidden = computed(() => !!route.meta.focusMode && hidden.value);
+</script>
+
 <style lang="scss">
-@use './styles/main.scss';
-
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  transition: background-color 0.3s ease, color 0.3s ease;
+.main {
+  min-height: calc(100vh - var(--header-height));
+  padding-top: var(--header-height);
+  padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  outline: none;
+  @include sm { padding-bottom: 0; }
 }
 
-
-.app-container {
-  min-height: 110vh;
-  display: flex;
-  flex-direction: column;
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 300;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  &:focus { top: var(--space-3); }
 }
 
-.main-content {
-  flex: 1 1 auto;
-  overflow: auto;
-}
-
-body {
-  background-color: var(--body-bg);
-  color: var(--body-text);
-}
-
-.nav-spacer {
-  height: 70px; 
-  background: var(--navbar-bg);
-  border-bottom: 1px solid var(--navbar-border);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-@media (max-width: 768px) {
-  .nav-spacer {
-    height: 60px;
-  }
-}
+.page-enter-active, .page-leave-active { transition: opacity 160ms ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
 </style>
