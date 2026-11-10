@@ -1,3 +1,8 @@
 /client/public/covers
 /server/wwwroot
 .env
+server/bin/
+server/obj/
+tools/*/bin/
+tools/*/obj/
+.vs/
