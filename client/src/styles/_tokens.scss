@@ -1,0 +1,95 @@
+// Design tokens. Every color, radius, shadow and font used by components comes from here.
+// Themes switch by setting data-theme="dark" | "light" on <html>.
+
+:root {
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --header-height: 64px;
+  --tabbar-height: 64px;
+  --content-width: 1280px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration: 180ms;
+
+  // Accent colors are shared by both themes; button backgrounds keep >= 4.5:1 contrast with white.
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-2: #db2777;
+  --gradient-accent: linear-gradient(135deg, #7c3aed 0%, #c026d3 55%, #db2777 100%);
+  --on-accent: #ffffff;
+  --star: #fbbf24;
+}
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0b13;
+  --bg-elevated: #12121d;
+  --surface: #181826;
+  --surface-2: #222235;
+  --surface-hover: #2a2a40;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f3f3f8;
+  --text-muted: #a3a3b8;
+  --text-subtle: #8a8aa0;
+  --accent-text: #b79cff;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --overlay: rgba(5, 5, 10, 0.6);
+  --header-bg: rgba(11, 11, 19, 0.78);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --glow: 0 10px 40px rgba(124, 58, 237, 0.35);
+  --skeleton: #22223a;
+  --skeleton-shine: #2d2d48;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f5fb;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f0eef8;
+  --surface-hover: #e8e5f4;
+  --border: rgba(20, 16, 40, 0.09);
+  --border-strong: rgba(20, 16, 40, 0.18);
+  --text: #16141f;
+  --text-muted: #565469;
+  --text-subtle: #6b6980;
+  --accent-text: #6d28d9;
+  --success: #047857;
+  --danger: #b91c1c;
+  --warning: #92400e;
+  --danger-bg: rgba(185, 28, 28, 0.08);
+  --success-bg: rgba(4, 120, 87, 0.08);
+  --overlay: rgba(20, 16, 40, 0.45);
+  --header-bg: rgba(246, 245, 251, 0.82);
+  --shadow-sm: 0 1px 2px rgba(20, 16, 40, 0.08);
+  --shadow-md: 0 8px 24px rgba(20, 16, 40, 0.1);
+  --shadow-lg: 0 24px 60px rgba(20, 16, 40, 0.16);
+  --glow: 0 10px 40px rgba(124, 58, 237, 0.22);
+  --skeleton: #e9e6f3;
+  --skeleton-shine: #f4f2fa;
+}
